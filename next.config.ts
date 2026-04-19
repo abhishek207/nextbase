@@ -38,6 +38,14 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   typedRoutes: true,
+  images: {
+    remotePatterns: [
+      {
+        hostname: "api.qrserver.com",
+        protocol: "https",
+      },
+    ],
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
