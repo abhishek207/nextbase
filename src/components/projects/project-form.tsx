@@ -74,7 +74,7 @@ export function ProjectForm({ initialValues, mode, projectId }: ProjectFormProps
 
       const nextPath = `/projects/${result.data?.id ?? projectId}`;
       toast.success(mode === "create" ? "Project created" : "Project updated");
-      router.push(nextPath);
+      router.push(nextPath as Parameters<typeof router.push>[0]);
       router.refresh();
     });
   });

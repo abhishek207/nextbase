@@ -4,7 +4,6 @@ import { env } from "@/lib/env";
 
 export const alt = `${env.NEXT_PUBLIC_APP_NAME} Open Graph image`;
 export const contentType = "image/png";
-export const runtime = "edge";
 export const size = {
   width: 1200,
   height: 630,
@@ -37,7 +36,6 @@ export default function OpenGraphImage() {
           opacity: 0.82,
           padding: "14px 22px",
           textTransform: "uppercase",
-          width: "fit-content",
         }}
       >
         Next.js 16 SaaS starter

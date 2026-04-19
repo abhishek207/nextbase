@@ -52,7 +52,10 @@ export default function TwoFactorPage() {
   });
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-6 py-12">
+    <main
+      className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-6 py-12"
+      id="main"
+    >
       <section className="w-full rounded-2xl border border-border bg-card p-8 shadow-sm">
         <div className="space-y-2">
           <h1 className="text-2xl font-semibold tracking-tight">Two-factor authentication</h1>

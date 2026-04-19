@@ -1,5 +1,5 @@
+import { render } from "@react-email/render";
 import type { ReactElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
 import { Resend } from "resend";
 
 import { env } from "@/lib/env";
@@ -15,7 +15,7 @@ const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 
 export async function sendEmail({ react, subject, to }: SendEmailInput) {
   if (env.NODE_ENV !== "production" || !resend) {
-    const html = renderToStaticMarkup(react);
+    const html = await render(react);
 
     await logger.info("email.send.dev", {
       html,

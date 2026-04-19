@@ -12,7 +12,14 @@ const serverSchema = z.object({
 
   // Email (Resend) — optional in dev (falls back to console)
   RESEND_API_KEY: z.string().optional(),
-  EMAIL_FROM: z.string().email().default("Nextbase <onboarding@resend.dev>"),
+  // Accepts either "user@domain.tld" OR "Display Name <user@domain.tld>" (RFC 5322 addr-spec).
+  EMAIL_FROM: z
+    .string()
+    .min(1)
+    .regex(/^(?:[^<>\s]+@[^<>\s]+|.+<[^<>\s]+@[^<>\s]+>)$/, {
+      message: 'Must be an email address or "Name <email@domain>" form',
+    })
+    .default("Nextbase <onboarding@resend.dev>"),
 
   // AI Gateway — optional; when unset, AI features are disabled
   AI_GATEWAY_API_KEY: z.string().optional(),

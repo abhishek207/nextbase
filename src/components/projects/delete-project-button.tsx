@@ -51,7 +51,8 @@ export function DeleteProjectButton({
       setIsOpen(false);
 
       if (redirectTo) {
-        router.push(redirectTo);
+        // typedRoutes: redirectTo is a runtime string; trust caller.
+        router.push(redirectTo as Parameters<typeof router.push>[0]);
       }
 
       router.refresh();
