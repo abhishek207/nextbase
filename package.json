@@ -5,7 +5,9 @@
   "description": "A lean, production-shaped Next.js 16 SaaS starter.",
   "license": "MIT",
   "packageManager": "pnpm@10.33.0",
-  "engines": { "node": ">=20.11" },
+  "engines": {
+    "node": ">=20.11"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",

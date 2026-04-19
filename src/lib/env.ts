@@ -46,15 +46,13 @@ function parseClient(): ClientEnv {
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
   });
   if (!parsed.success) {
-    throw new Error(
-      `\n❌ Invalid client environment variables:\n${format(parsed.error.issues)}\n`,
-    );
+    throw new Error(`\n❌ Invalid client environment variables:\n${format(parsed.error.issues)}\n`);
   }
   return parsed.data;
 }
 
 const isServer = typeof window === "undefined";
 
-export const env = isServer
-  ? ({ ...parseServer(), ...parseClient() } as ServerEnv & ClientEnv)
-  : (parseClient() as ClientEnv);
+export const env: ServerEnv & ClientEnv = isServer
+  ? { ...parseServer(), ...parseClient() }
+  : ({ ...parseClient() } as ServerEnv & ClientEnv);
