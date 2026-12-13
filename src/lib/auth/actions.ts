@@ -110,6 +110,12 @@ export async function enableTwoFactorAction(): Promise<
       headers: requestHeaders,
     });
 
+    // Better Auth 1.7 returns a discriminated union; only TOTP enrollment
+    // carries the QR URI and backup codes.
+    if (result.method !== "totp") {
+      throw new Error("Unexpected two-factor enrollment method");
+    }
+
     await audit({
       action: "auth.two_factor.enrollment_started",
       actor: session.user.id,
